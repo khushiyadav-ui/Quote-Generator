@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InspireFlow | Random Quote Generator</title>
+    <meta
+      name="description"
+      content="A modern random quote generator with search, favorites, sharing, and theme support."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+
+    <div class="app-shell">
+      <header class="topbar glass-card">
+        <div>
+          <p class="eyebrow">Daily Inspiration</p>
+          <h1>InspireFlow</h1>
+          <p class="subtext">A polished quote experience for every mood.</p>
+        </div>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle color theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </header>
+
+      <main class="content-grid">
+        <section class="hero-card glass-card">
+          <div class="hero-top">
+            <div>
+              <p class="eyebrow">Featured quote</p>
+              <h2>Curated for your moment</h2>
+            </div>
+            <button id="generateBtn" class="primary-btn">
+              <i class="fa-solid fa-rotate-right"></i>
+              Generate New Quote
+            </button>
+          </div>
+
+          <div id="loadingState" class="loading-state hidden" aria-live="polite">
+            <div class="spinner"></div>
+            <p>Collecting fresh wisdom...</p>
+          </div>
+
+          <div id="quoteState" class="quote-state">
+            <p id="quoteText" class="quote-text">
+              “Your future is created by what you do today, not tomorrow.”
+            </p>
+            <div class="quote-meta">
+              <span id="quoteAuthor" class="quote-author">Robert Kiyosaki</span>
+              <span id="quoteCategory" class="quote-badge">Motivation</span>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="copyBtn" class="secondary-btn">
+              <i class="fa-solid fa-copy"></i>
+              Copy
+            </button>
+            <div class="share-wrap">
+              <button id="shareBtn" class="secondary-btn">
+                <i class="fa-solid fa-share-nodes"></i>
+                Share
+              </button>
+              <div id="shareMenu" class="share-menu hidden">
+                <a id="shareTwitter" href="#" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-x-twitter"></i> X / Twitter
+                </a>
+                <a id="shareWhatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+                <a id="shareFacebook" href="#" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-facebook-f"></i> Facebook
+                </a>
+              </div>
+            </div>
+            <button id="favoriteBtn" class="secondary-btn">
+              <i class="fa-solid fa-heart"></i>
+              Favorite
+            </button>
+            <button id="voiceBtn" class="secondary-btn">
+              <i class="fa-solid fa-volume-high"></i>
+              Read Aloud
+            </button>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="glass-card controls-card">
+            <h3>Discover quotes</h3>
+            <label class="field-label" for="searchInput">Search</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="searchInput" type="search" placeholder="Search by keyword" />
+            </div>
+
+            <label class="field-label" for="categorySelect">Category</label>
+            <select id="categorySelect">
+              <option value="All">All categories</option>
+              <option value="Motivation">Motivation</option>
+              <option value="Success">Success</option>
+              <option value="Love">Love</option>
+              <option value="Life">Life</option>
+              <option value="Happiness">Happiness</option>
+              <option value="Friendship">Friendship</option>
+              <option value="Education">Education</option>
+              <option value="Wisdom">Wisdom</option>
+              <option value="Technology">Technology</option>
+              <option value="Business">Business</option>
+            </select>
+          </section>
+
+          <section class="glass-card stats-card">
+            <h3>Insights</h3>
+            <div class="stat-row">
+              <span>Viewed</span>
+              <strong id="viewCount">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Favorites</span>
+              <strong id="favoriteCount">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Daily Quote</span>
+              <strong id="dailyQuoteLabel">Ready</strong>
+            </div>
+          </section>
+
+          <section class="glass-card daily-card">
+            <p class="eyebrow">Quote of the Day</p>
+            <p id="dailyQuote" class="daily-quote">
+              “Stay consistent and your dreams will find you.”
+            </p>
+          </section>
+        </aside>
+      </main>
+
+      <section class="favorites-section glass-card">
+        <div class="favorites-header">
+          <div>
+            <p class="eyebrow">Saved inspiration</p>
+            <h3>Your favorites</h3>
+          </div>
+          <p id="favoritesHint" class="muted-text">Tap the heart icon to save a quote.</p>
+        </div>
+        <div id="favoritesList" class="favorites-list"></div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
